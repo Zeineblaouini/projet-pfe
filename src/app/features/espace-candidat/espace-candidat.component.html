@@ -1,0 +1,40 @@
+<section class="espace">
+  <h1>Espace Candidat</h1>
+  <p class="lead">Bienvenue {{ authService.getCurrentUser()?.username }}.</p>
+
+  <div class="app-top">
+    <span>Vue Candidat</span>
+    <span class="badge">Dossier Actif</span>
+  </div>
+
+  <div class="stats">
+    <article class="stat">
+      <h2>{{ concoursDisponibles }}</h2>
+      <p>Concours disponibles</p>
+    </article>
+    <article class="stat">
+      <h2>--</h2>
+      <p>Candidature en cours (non calculée)</p>
+    </article>
+    <article class="stat">
+      <h2>--</h2>
+      <p>Prochaine échéance (non calculée)</p>
+    </article>
+  </div>
+
+  <div class="cards">
+    <article>
+      <h3>Concours disponibles</h3>
+      <p>Consultez la liste des concours ouverts et postulez.</p>
+    </article>
+    <article>
+      <h3>Mes candidatures</h3>
+      <p>Suivez l'état de vos dossiers en temps réel.</p>
+    </article>
+  </div>
+
+  <footer class="actions">
+    <a class="btn" routerLink="/home">Retour accueil</a>
+    <a class="btn primary" routerLink="/espace-candidat">Actualiser</a>
+  </footer>
+</section>

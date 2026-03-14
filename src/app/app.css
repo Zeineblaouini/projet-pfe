@@ -1,0 +1,18 @@
+:host {
+	display: block;
+}
+
+.app-shell {
+	width: calc(100% - 1.4rem);
+	margin: 6.1rem 0.7rem 1rem;
+	padding: 0.95rem;
+	min-height: calc(100vh - 7.2rem);
+	background:
+		linear-gradient(150deg, rgba(255, 255, 255, 0.45), rgba(186, 227, 239, 0.15)),
+		var(--panel);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	box-shadow: var(--shadow);
+	backdrop-filter: blur(2px);
+}
+

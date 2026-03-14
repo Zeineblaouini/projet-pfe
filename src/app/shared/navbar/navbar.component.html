@@ -1,0 +1,38 @@
+<header class="navbar">
+  <div class="top-strip">
+    <span>Republique Tunisienne - Ministere de la Sante</span>
+    <span class="lang-switch">العربية</span>
+  </div>
+
+  <div class="navbar-inner">
+    <div class="brand-wrap">
+      <div class="logo-strip">
+        <img class="logo site" src="https://placehold.co/120x40/0f5f8d/ffffff?text=Portail" alt="Logo du portail de recrutement" />
+        <img class="logo ministry" src="https://placehold.co/120x40/0c7a95/ffffff?text=Ministere" alt="Emblème institutionnel" />
+        <img class="logo flag" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Flag_of_Tunisia.svg/120px-Flag_of_Tunisia.svg.png" alt="Drapeau tunisien" />
+      </div>
+      <a class="brand" routerLink="/home">Ministère de la Santé · Portail des concours</a>
+      <span class="badge">République Tunisienne · Service Public Numérique</span>
+    </div>
+
+    <nav class="actions">
+      <a routerLink="/home">Accueil</a>
+
+      @if (!authService.isAuthenticated()) {
+        <a routerLink="/register">S'inscrire</a>
+        <a class="btn" routerLink="/login">S'authentifier</a>
+      } @else {
+        @if (authService.getCurrentUser()?.role === 'UTILISATEUR') {
+          <a routerLink="/espace-candidat">Espace Candidat</a>
+        }
+        @if (authService.getCurrentUser()?.role === 'ADMIN') {
+          <a routerLink="/espace-admin">Espace Admin</a>
+        }
+        @if (authService.getCurrentUser()?.role === 'RESPONSABLE_RH') {
+          <a routerLink="/espace-rh">Espace RH</a>
+        }
+        <button type="button" class="btn secondary" (click)="onLogout()">Déconnexion</button>
+      }
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,164 @@
+<section class="home-page">
+  <section class="utility-links">
+    <a routerLink="/home">Accueil</a>
+    <a routerLink="/login">Concours</a>
+    <a routerLink="/login">Textes reglementaires</a>
+    <a routerLink="/login">FAQ</a>
+    <a routerLink="/login">Contact</a>
+  </section>
+
+  <header class="hero admin-hero fade-in">
+    <div class="hero-main fade-in-up">
+      <p class="hero-topline">الجمهورية التونسية · وزارة الصحة</p>
+      <h1>Portail National des Concours</h1>
+      <p>Plateforme officielle unifiée pour la publication des concours, la candidature en ligne et le suivi des résultats.</p>
+      <div class="hero-actions">
+        <a class="btn primary" routerLink="/login">Consulter les concours</a>
+        <a class="btn ghost" routerLink="/login-candidat">Espace candidat</a>
+      </div>
+    </div>
+    <div class="hero-info fade-in-up">
+      <span class="badge">Service Public · Actif</span>
+      <span class="badge">Mise à jour: 12/03/2026</span>
+      <span class="badge">Canal officiel</span>
+    </div>
+    <div class="hero-wave" aria-hidden="true"></div>
+  </header>
+
+  <section class="bulletin-bar">
+    <strong>Bulletin officiel:</strong>
+    <span>Ouverture des candidatures et publications des avis de concours en continu.</span>
+  </section>
+
+  <section class="board-grid">
+    <section class="carousel-card" aria-label="Concours actifs">
+      <div class="panel-title">Avis principal</div>
+      <div class="carousel-image-wrap">
+        <img
+          class="carousel-image"
+          [src]="contestSlides[activeSlide].imageUrl"
+          [alt]="contestSlides[activeSlide].title" />
+      </div>
+      <div class="carousel-content">
+        <p class="carousel-kicker">بلاغ رسمي</p>
+        <h2>{{ contestSlides[activeSlide].title }}</h2>
+        <p>{{ contestSlides[activeSlide].subtitle }}</p>
+        <span class="deadline">{{ contestSlides[activeSlide].deadline }}</span>
+      </div>
+
+      <div class="carousel-controls">
+        <button type="button" class="nav-btn" (click)="previousSlide()" aria-label="Slide précédent">◀</button>
+        <div class="dots" aria-label="Indicateurs de slide">
+          @for (slide of contestSlides; track slide.title; let i = $index) {
+            <button
+              type="button"
+              class="dot"
+              [class.active]="i === activeSlide"
+              (click)="goToSlide(i)"
+              [attr.aria-label]="'Aller au slide ' + (i + 1)">
+            </button>
+          }
+        </div>
+        <button type="button" class="nav-btn" (click)="nextSlide()" aria-label="Slide suivant">▶</button>
+      </div>
+    </section>
+
+    <aside class="portal-side">
+      <article class="side-card">
+        <h3>Accès rapide</h3>
+        <a routerLink="/login-candidat">Dossier candidat</a>
+        <a routerLink="/login-admin">Espace structures</a>
+        <a routerLink="/register">Inscription nouveau candidat</a>
+      </article>
+      <article class="side-card">
+        <h3>Informations générales</h3>
+        <p>Concours nationaux</p>
+        <p>Textes réglementaires</p>
+        <p>Foire aux questions</p>
+      </article>
+      <article class="side-card">
+        <h3>Contact</h3>
+        <p>Bab Saadoun 1006 Tunis</p>
+        <p>+216 71 577 000</p>
+      </article>
+    </aside>
+  </section>
+
+  <section class="notice-strip">
+    <span>Avis et communiqués</span>
+    <span class="badge">Publication continue</span>
+    <span class="badge">Dernière synchronisation 08:13</span>
+  </section>
+
+  <section class="stats-section">
+    <div class="stats-grid">
+      @for (item of highlights; track item.label) {
+        <article class="stat-card fade-in-up">
+          <h2>{{ item.value }}</h2>
+          <p>{{ item.label }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="features-section">
+    <div class="panel-title">Fonctionnalités clés</div>
+    <div class="feature-grid">
+      @for (feature of features; track feature.title) {
+        <article class="feature-card">
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.description }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="concours-cards">
+    <div class="panel-title">Concours en vedette</div>
+    <div class="card-grid">
+      @for (slide of contestSlides; track slide.title) {
+        <article class="contest-card">
+          <img [src]="slide.imageUrl" [alt]="slide.title" />
+          <div class="contest-body">
+            <h3>{{ slide.title }}</h3>
+            <p>{{ slide.subtitle }}</p>
+            <span>{{ slide.deadline }}</span>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="table-card">
+    <div class="panel-title">Liste des concours nationaux</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Structure</th>
+            <th>Poste</th>
+            <th>Nombre de postes</th>
+            <th>Clôture</th>
+            <th>Détails</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (slide of contestSlides; track slide.title) {
+            <tr>
+              <td>Ministère de la Santé</td>
+              <td>{{ slide.title }}</td>
+              <td>Selon avis</td>
+              <td>{{ slide.deadline }}</td>
+              <td><a routerLink="/login">Consulter</a></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="actions">
+    <a class="btn" routerLink="/login">S'authentifier</a>
+    <a class="btn primary" routerLink="/register">S'inscrire</a>
+  </footer>
+</section>

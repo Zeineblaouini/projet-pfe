@@ -1,1 +1,90 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+	--bg:
+		linear-gradient(180deg, rgba(178, 210, 230, 0.28) 0, rgba(178, 210, 230, 0.28) 1px, transparent 1px, transparent 46px),
+		linear-gradient(90deg, rgba(178, 210, 230, 0.24) 0, rgba(178, 210, 230, 0.24) 1px, transparent 1px, transparent 46px),
+		radial-gradient(circle at 10% 5%, rgba(12, 125, 146, 0.17), transparent 32%),
+		radial-gradient(circle at 88% 0%, rgba(245, 160, 98, 0.12), transparent 28%),
+		linear-gradient(180deg, #e8f2f8 0%, #f6fbff 45%, #e8f1f8 100%);
+	--panel: rgba(255, 255, 255, 0.95);
+	--panel-2: rgba(234, 246, 251, 0.96);
+	--text: #163246;
+	--muted: #496274;
+	--primary: #0f728f;
+	--accent: #1da4c0;
+	--primary-strong: #0a546b;
+	--border: rgba(23, 91, 119, 0.3);
+	--shadow: 0 10px 24px rgba(16, 62, 89, 0.12);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	min-height: 100%;
+}
+
+body {
+	font-family: Inter, Tahoma, "Segoe UI", "Noto Sans Arabic", Arial, sans-serif;
+	background: var(--bg);
+	color: var(--text);
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+	margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+	font-family: "Playfair Display", Georgia, serif;
+	letter-spacing: 0.1px;
+}
+
+a {
+	color: var(--accent);
+}
+
+.gradient-navy {
+	background: linear-gradient(135deg, #0a546b, #0f728f);
+}
+
+.gradient-hero {
+	background: linear-gradient(135deg, #0a546b 0%, #0f728f 55%, #1da4c0 100%);
+}
+
+.fade-in-up {
+	animation: fade-in-up 0.6s ease-out both;
+}
+
+.fade-in {
+	animation: fade-in 0.45s ease-out both;
+}
+
+@keyframes fade-in-up {
+	from {
+		opacity: 0;
+		transform: translateY(16px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}

@@ -1,0 +1,41 @@
+<section class="espace">
+  <h1>Espace Admin</h1>
+  <p class="lead">Bonjour {{ authService.getCurrentUser()?.username }}.</p>
+
+  <div class="app-top">
+    <span>Vue Administration</span>
+    <span class="badge">Suivi Opérationnel</span>
+  </div>
+
+  <div class="stats">
+    <article class="stat">
+      <h2>--</h2>
+      <p>Dossiers à traiter (non calculés)</p>
+    </article>
+    <article class="stat">
+      <h2>--</h2>
+      <p>Concours actifs (non calculés)</p>
+    </article>
+    <article class="stat">
+      <h2>--</h2>
+      <p>Alertes prioritaires (non calculées)</p>
+    </article>
+  </div>
+
+  <div class="cards">
+    <article>
+      <h3>Gestion des candidatures</h3>
+      <p>Traitez et mettez à jour les statuts des dossiers.</p>
+    </article>
+    <article>
+      <h3><a class="section-link" routerLink="/gestion-concours">Gestion des concours</a></h3>
+      <p>Créez et organisez les concours de recrutement.</p>
+    </article>
+  </div>
+
+  <footer class="actions">
+    <a class="btn" routerLink="/home">Retour accueil</a>
+    <a class="btn" routerLink="/gestion-concours">Gérer les concours</a>
+    <a class="btn primary" routerLink="/espace-admin">Actualiser</a>
+  </footer>
+</section>

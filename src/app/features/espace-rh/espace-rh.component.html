@@ -1,0 +1,45 @@
+<section class="espace">
+  <h1>Espace Responsable RH</h1>
+  <p class="lead">Bienvenue {{ authService.getCurrentUser()?.username }}.</p>
+
+  <div class="app-top">
+    <span>Vue Pilotage RH</span>
+    <span class="badge">Contrôle Global</span>
+  </div>
+
+  <div class="stats">
+    <article class="stat">
+      <h2>{{ totalPostesDisponibles }}</h2>
+      <p>Postes ouverts</p>
+    </article>
+    <article class="stat">
+      <h2>{{ totalAdminsActifs }}</h2>
+      <p>Administrateurs actifs</p>
+    </article>
+    <article class="stat">
+      <h2>--</h2>
+      <p>Conformité processus (non calculée)</p>
+    </article>
+  </div>
+
+  <div class="cards">
+    <article>
+      <h3>Pilotage global</h3>
+      <p>Visualisez les indicateurs clés de recrutement.</p>
+    </article>
+    <article>
+      <h3><a class="section-link" routerLink="/gestion-admins">Gestion des admins</a></h3>
+      <p>Créez et gérez les comptes administrateurs.</p>
+    </article>
+    <article>
+      <h3><a class="section-link" routerLink="/gestion-concours">Gestion des concours</a></h3>
+      <p>Publiez et mettez à jour les concours actifs.</p>
+    </article>
+  </div>
+
+  <footer class="actions">
+    <a class="btn" routerLink="/home">Retour accueil</a>
+    <a class="btn" routerLink="/gestion-concours">Gérer les concours</a>
+    <a class="btn primary" routerLink="/espace-rh">Actualiser</a>
+  </footer>
+</section>

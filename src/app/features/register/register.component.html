@@ -1,0 +1,62 @@
+<section class="auth-card">
+  <h1>Inscription Candidat</h1>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>Nom *</label>
+    <input 
+      type="text" 
+      formControlName="nom" 
+      placeholder="Votre nom" 
+      [class.error-input]="form.get('nom')?.touched && form.get('nom')?.invalid" />
+    @if (getErrorMessage('nom')) {
+      <p class="field-error">{{ getErrorMessage('nom') }}</p>
+    }
+
+    <label>Prénom *</label>
+    <input 
+      type="text" 
+      formControlName="prenom" 
+      placeholder="Votre prénom" 
+      [class.error-input]="form.get('prenom')?.touched && form.get('prenom')?.invalid" />
+    @if (getErrorMessage('prenom')) {
+      <p class="field-error">{{ getErrorMessage('prenom') }}</p>
+    }
+
+    <label>Email *</label>
+    <input 
+      type="email" 
+      formControlName="email" 
+      placeholder="email@exemple.com" 
+      [class.error-input]="form.get('email')?.touched && form.get('email')?.invalid" />
+    @if (getErrorMessage('email')) {
+      <p class="field-error">{{ getErrorMessage('email') }}</p>
+    }
+
+    <label>Mot de passe *</label>
+    <input 
+      type="password" 
+      formControlName="password" 
+      placeholder="Minimum 8 caractères" 
+      [class.error-input]="form.get('password')?.touched && form.get('password')?.invalid" />
+    @if (getErrorMessage('password')) {
+      <p class="field-error">{{ getErrorMessage('password') }}</p>
+    }
+
+    <label>Confirmation mot de passe *</label>
+    <input 
+      type="password" 
+      formControlName="confirmPassword" 
+      placeholder="Confirmez votre mot de passe" 
+      [class.error-input]="form.get('confirmPassword')?.touched && (form.get('confirmPassword')?.invalid || form.errors?.['passwordMismatch'])" />
+    @if (getErrorMessage('confirmPassword')) {
+      <p class="field-error">{{ getErrorMessage('confirmPassword') }}</p>
+    }
+
+    @if (errorMessage) {
+      <p class="error">{{ errorMessage }}</p>
+    }
+
+    <button type="submit" [disabled]="loading">{{ loading ? 'Inscription...' : 'S\'inscrire' }}</button>
+  </form>
+
+  <p class="hint">Déjà inscrit ? <a routerLink="/login-candidat">Se connecter</a></p>
+</section>

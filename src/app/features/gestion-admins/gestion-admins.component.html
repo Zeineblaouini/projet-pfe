@@ -1,0 +1,62 @@
+<section class="espace admins-management">
+  <h1>Gestion des admins</h1>
+  <p class="lead">Créez, activez, désactivez ou supprimez les comptes administrateurs.</p>
+
+  <div class="app-top">
+    <span>Administration des comptes admin</span>
+    <span class="badge">{{ admins.length }} admins</span>
+  </div>
+
+  <form class="admins-form" [formGroup]="form" (ngSubmit)="submit()">
+    <label>Nom</label>
+    <input type="text" formControlName="nom" placeholder="Nom" />
+
+    <label>Prénom</label>
+    <input type="text" formControlName="prenom" placeholder="Prénom" />
+
+    <label>Nom d'utilisateur</label>
+    <input type="text" formControlName="username" placeholder="Ex: admin.sud" />
+
+    <label>Email</label>
+    <input type="email" formControlName="email" placeholder="Ex: admin@ministere.tn" />
+
+    <label>Mot de passe</label>
+    <input type="password" formControlName="password" placeholder="Mot de passe temporaire" />
+
+    @if (errorMessage) {
+      <p class="error">{{ errorMessage }}</p>
+    }
+
+    <div class="actions">
+      <button class="btn primary" type="submit" [disabled]="saving">
+        {{ saving ? 'Enregistrement...' : 'Créer Admin' }}
+      </button>
+    </div>
+  </form>
+
+  @if (loading) {
+    <p class="lead">Chargement des admins...</p>
+  } @else {
+    <div class="list admins-list">
+      @for (admin of admins; track admin.id) {
+        <article class="list-item admin-item">
+          <h3>{{ admin.nom }} {{ admin.prenom }}</h3>
+          <p>Username: {{ admin.username }}</p>
+          <p>Email: {{ admin.email }}</p>
+          <p>Statut: <strong>{{ admin.enabled ? 'Actif' : 'Désactivé' }}</strong></p>
+
+          <div class="actions">
+            <button class="btn" type="button" (click)="toggleStatus(admin)" [disabled]="saving">
+              {{ admin.enabled ? 'Désactiver' : 'Activer' }}
+            </button>
+            <button class="btn" type="button" (click)="remove(admin)" [disabled]="saving">Supprimer</button>
+          </div>
+        </article>
+      }
+    </div>
+  }
+
+  <footer class="actions">
+    <a class="btn" routerLink="/espace-rh">Retour Espace RH</a>
+  </footer>
+</section>

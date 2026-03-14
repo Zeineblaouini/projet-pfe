@@ -1,0 +1,41 @@
+@import '../shared-espace.css';
+
+.admins-management {
+  display: grid;
+  gap: 1rem;
+}
+
+.admins-form {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel-2);
+}
+
+.admins-form label {
+  font-weight: 600;
+}
+
+.admins-form input {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+  background: var(--panel);
+  color: var(--text);
+}
+
+.admins-list {
+  gap: 0.9rem;
+}
+
+.admin-item {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.error {
+  color: #c91717;
+  margin: 0;
+}

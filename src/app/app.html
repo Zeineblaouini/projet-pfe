@@ -339,4 +339,13 @@
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 
 
-<router-outlet />
+<style>
+  main.main {
+    display: none !important;
+  }
+</style>
+
+<app-navbar></app-navbar>
+<main class="app-shell">
+  <router-outlet></router-outlet>
+</main>

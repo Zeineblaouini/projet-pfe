@@ -1,0 +1,148 @@
+@import '../shared-espace.css';
+
+.concours-management {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.filter-panel {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.65rem;
+  background: #f2f7fb;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.panel-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--primary-strong);
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(140px, 1fr));
+  gap: 0.5rem;
+  align-items: end;
+}
+
+.filter-item {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.filter-item label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary-strong);
+}
+
+.filter-item input[disabled] {
+  background: #fff;
+  color: #627685;
+  cursor: not-allowed;
+}
+
+.concours-form {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #eef5fa;
+}
+
+.concours-form label {
+  font-weight: 600;
+  padding: 0.3rem 0.45rem;
+  border: 1px solid rgba(32, 78, 104, 0.2);
+  border-radius: 4px;
+  background: #e1edf5;
+}
+
+.concours-form input,
+.concours-form textarea {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.45rem 0.55rem;
+  background: #fff;
+  color: var(--text);
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+
+.table-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #f8fbfd;
+  padding: 0.5rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.concours-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.concours-table th,
+.concours-table td {
+  border: 1px solid rgba(34, 86, 116, 0.28);
+  padding: 0.4rem 0.45rem;
+  vertical-align: top;
+}
+
+.concours-table th {
+  background: #d8e8f3;
+  color: #173a52;
+}
+
+.concours-table tbody tr:nth-child(even) {
+  background: #f1f7fb;
+}
+
+.desc {
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.row-actions {
+  display: flex;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border-radius: 5px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.8rem;
+}
+
+.btn.danger {
+  background: #f8d8d8;
+  color: #752727;
+  border: 1px solid #d49c9c;
+}
+
+.error {
+  color: #c91717;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .filter-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,117 @@
+<section class="espace concours-management">
+  <h1>Gestion des concours</h1>
+  @if (isAdminOnly()) {
+    <p class="lead">Vous pouvez uniquement modifier les concours existants.</p>
+  } @else {
+    <p class="lead">Créez, modifiez et supprimez les concours de recrutement.</p>
+  }
+
+  <div class="app-top">
+    <span>Administration des concours</span>
+    <span class="badge">{{ concours.length }} concours</span>
+  </div>
+
+  <section class="filter-panel">
+    <div class="panel-label">Recherche rapide</div>
+    <div class="filter-grid">
+      <div class="filter-item">
+        <label>Structure</label>
+        <input type="text" placeholder="Ministère de la Santé" disabled />
+      </div>
+      <div class="filter-item">
+        <label>Intitulé concours</label>
+        <input type="text" placeholder="Titre du concours" disabled />
+      </div>
+      <div class="filter-item">
+        <label>Statut</label>
+        <input type="text" placeholder="Actif / Inactif" disabled />
+      </div>
+      <button class="btn" type="button" disabled>Recherche</button>
+    </div>
+  </section>
+
+  @if (!isAdminOnly() || editingId) {
+    <form class="concours-form" [formGroup]="form" (ngSubmit)="submit()">
+      <label>Titre</label>
+      <input type="text" formControlName="titre" placeholder="Ex: Concours Infirmiers 2026" />
+
+      <label>Description</label>
+      <textarea formControlName="description" rows="3" placeholder="Description du concours"></textarea>
+
+      <label>Date limite</label>
+      <input type="date" formControlName="dateLimite" />
+
+      <label>Nombre de postes disponibles</label>
+      <input type="number" min="1" formControlName="nombrePostes" />
+
+      <label class="checkbox">
+        <input type="checkbox" formControlName="actif" />
+        Concours actif
+      </label>
+
+      @if (errorMessage) {
+        <p class="error">{{ errorMessage }}</p>
+      }
+
+      <div class="actions">
+        <button class="btn" type="button" (click)="resetForm()" [disabled]="saving">Annuler</button>
+        @if (editingId || canCreate()) {
+          <button class="btn primary" type="submit" [disabled]="saving">
+            {{ saving ? 'Enregistrement...' : (editingId ? 'Mettre à jour' : 'Créer le concours') }}
+          </button>
+        }
+      </div>
+    </form>
+  }
+
+  @if (loading) {
+    <p class="lead">Chargement des concours...</p>
+  } @else {
+    <div class="table-card">
+      <div class="table-wrap">
+        <table class="concours-table">
+          <thead>
+            <tr>
+              <th>Structure</th>
+              <th>Intitulé</th>
+              <th>Nombre de postes</th>
+              <th>Date limite</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of concours; track item.id) {
+              <tr>
+                <td>Ministère de la Santé</td>
+                <td>
+                  <strong>{{ item.titre }}</strong>
+                  <div class="desc">{{ item.description }}</div>
+                </td>
+                <td>{{ item.nombrePostes }}</td>
+                <td>{{ item.dateLimite | date:'dd/MM/yyyy' }}</td>
+                <td>{{ item.actif ? 'Actif' : 'Inactif' }}</td>
+                <td>
+                  <div class="row-actions">
+                    <button class="btn" type="button" (click)="startEdit(item)">Modifier</button>
+                    @if (canDelete()) {
+                      <button class="btn danger" type="button" (click)="remove(item)">Supprimer</button>
+                    }
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+
+  <footer class="actions">
+    @if (isAdminOnly()) {
+      <a class="btn" routerLink="/espace-admin">Retour Espace Admin</a>
+    } @else {
+      <a class="btn" routerLink="/espace-rh">Retour Espace RH</a>
+    }
+  </footer>
+</section>
