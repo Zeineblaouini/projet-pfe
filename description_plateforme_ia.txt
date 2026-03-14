@@ -1,0 +1,257 @@
+DESCRIPTION DETAILLEE DE LA PLATEFORME DE RECRUTEMENT (VERSION POUR RECREATION PAR IA)
+
+1) OBJECTIF GENERAL
+La plateforme est un portail officiel de recrutement pour un ministere public.
+Elle centralise:
+- la publication des concours,
+- l'acces candidat,
+- l'acces administration,
+- l'acces responsable RH,
+- le pilotage global des informations de recrutement.
+
+Le ton doit etre institutionnel, clair, sobre et credibile, avec une experience proche des portails administratifs nationaux.
+
+2) IDENTITE ET POSITIONNEMENT
+- Portail officiel de concours de recrutement.
+- Image service public: fiable, transparent, regulierement mis a jour.
+- Message cle: unifier la publication, la candidature et le suivi.
+
+3) STRUCTURE FONCTIONNELLE GLOBALE
+La plateforme contient:
+- une page d accueil institutionnelle (publique),
+- un choix de type de connexion,
+- un espace candidat,
+- un espace admin,
+- un espace responsable RH,
+- des modules de gestion (concours, admins),
+- des ecrans d authentification et inscription.
+
+4) TYPES D UTILISATEURS ET DROITS
+A) Candidat
+- Peut creer son compte.
+- Peut se connecter a son espace.
+- Peut consulter les informations qui lui sont destinees.
+- Ne gere pas les concours.
+
+B) Admin
+- Peut se connecter a son espace admin.
+- Peut modifier les concours existants.
+- Ne peut pas creer de concours.
+- Ne peut pas supprimer de concours.
+
+C) Responsable RH
+- Peut se connecter a son espace RH.
+- Peut creer, modifier et supprimer les concours.
+- Peut gerer les comptes administrateurs.
+- Dispose d une vue de pilotage plus large.
+
+5) PAGE D ACCUEIL (PUBLIQUE)
+La page d accueil doit ressembler a un portail ministeriel dense et informatif.
+
+Contenu attendu:
+- Bandeau institutionnel (identite officielle, contexte service public).
+- Bloc principal d avis/annonces (type communique officiel).
+- Zone de mise en avant des concours actifs.
+- Colonne d acces rapide (liens vers connexion candidat, connexion admin/RH, inscription).
+- Bloc informations generales (actualites, references, support).
+- Bloc contact institutionnel.
+- Bandeau de mises a jour (publication continue, date/heure).
+- Tableau des concours (structure, poste, nombre de postes, date de cloture, lien details).
+
+Objectif UX:
+- Eviter les grands espaces vides.
+- Donner une sensation de portail riche en information.
+- Prioriser lisibilite et hierarchie des blocs.
+
+6) AUTHENTIFICATION ET INSCRIPTION
+A) Choix d authentification
+- Ecran intermediaire proposant:
+  - connexion candidat,
+  - connexion administration (admin + RH).
+
+B) Connexion candidat
+- Champs: email, mot de passe.
+- Affichage des erreurs de validation et erreurs de connexion.
+
+C) Connexion administration
+- Champs: email, mot de passe.
+- Meme niveau de validation et de feedback.
+
+D) Inscription candidat
+- Champs:
+  - nom,
+  - prenom,
+  - email,
+  - mot de passe,
+  - confirmation du mot de passe.
+- Regles:
+  - champs obligatoires,
+  - format email valide,
+  - mot de passe minimum,
+  - confirmation identique au mot de passe.
+
+7) ESPACE CANDIDAT
+Fonctions minimales:
+- Afficher un message de bienvenue personnalise.
+- Afficher une vue synthese (meme si certains indicateurs ne sont pas calcules).
+- Proposer des liens rapides vers les actions utiles.
+- Conserver une presentation institutionnelle et coherent avec le reste du portail.
+
+8) ESPACE ADMIN
+Fonctions minimales:
+- Message de bienvenue personnalise.
+- Blocs de synthese avec indicateurs (si non disponibles: afficher un indicateur neutre).
+- Acces au module de gestion des concours.
+
+Regle stricte de droits:
+- Admin peut seulement modifier les concours existants.
+- Pas de creation.
+- Pas de suppression.
+
+9) ESPACE RESPONSABLE RH
+Fonctions minimales:
+- Message de bienvenue personnalise.
+- Vue pilotage RH avec indicateurs cles.
+- Exemple d indicateurs attendus:
+  - total des postes ouverts,
+  - nombre d administrateurs actifs,
+  - autres KPI optionnels (si non calcules: valeur neutre).
+- Liens vers:
+  - gestion des concours,
+  - gestion des admins.
+
+10) MODULE GESTION DES CONCOURS
+Objectif:
+- Administrer l ensemble des concours selon role.
+
+Champs concours:
+- titre,
+- description,
+- date limite,
+- nombre de postes disponibles,
+- statut actif/inactif.
+
+Fonctions:
+- lister tous les concours,
+- creer un concours (RH uniquement),
+- modifier un concours (Admin + RH),
+- supprimer un concours (RH uniquement),
+- annuler l edition en cours,
+- afficher erreurs de saisie et erreurs operationnelles.
+
+Regles metier importantes:
+- nombre de postes >= 1,
+- date limite coherent,
+- statut actif/inactif visible dans la liste.
+
+Presentation recommande:
+- format tableau administratif dense,
+- colonnes explicites,
+- zone actions par ligne,
+- descriptif visible sans rendre la ligne trop haute.
+
+11) MODULE GESTION DES ADMINS (RH)
+Objectif:
+- Permettre au responsable RH de gerer les comptes administrateurs.
+
+Fonctions:
+- creer un compte admin,
+- afficher la liste des admins,
+- activer/desactiver un admin,
+- supprimer un admin.
+
+Champs de creation admin:
+- nom,
+- prenom,
+- nom d utilisateur,
+- email,
+- mot de passe temporaire.
+
+Affichage attendu:
+- nom complet,
+- username,
+- email,
+- statut actif/inactif,
+- actions de gestion.
+
+12) REGLES DE NAVIGATION
+- Si non connecte: acces public uniquement.
+- Les ecrans internes sont accessibles selon role.
+- Les liens du menu doivent s adapter au role courant.
+- Un bouton de deconnexion doit etre disponible apres connexion.
+
+13) FEEDBACK UTILISATEUR ET ETATS
+La plateforme doit afficher clairement:
+- chargement en cours,
+- succes operation,
+- erreur operation,
+- champs invalides,
+- etat vide si aucune donnee.
+
+Les messages doivent etre directs, comprehensibles et institutionnels.
+
+14) STYLE VISUEL A REPRODUIRE
+Direction artistique:
+- style portail administratif officiel,
+- composition plus "chargee" et informative,
+- moins d espaces vides,
+- blocs encadres,
+- tableaux et panneaux de donnees,
+- badges et bandeaux de statut.
+
+Formulaires:
+- compacts,
+- labels visibles,
+- alignement propre,
+- structure proche des formulaires administratifs.
+
+Comportement responsive:
+- rendu propre desktop et mobile,
+- empilement logique des colonnes,
+- conservation de la lisibilite des tableaux.
+
+15) DONNEES ET ENTITES METIER (NIVEAU FONCTIONNEL)
+Entite utilisateur:
+- identifiant,
+- nom,
+- prenom,
+- username,
+- email,
+- mot de passe,
+- role,
+- statut actif/inactif.
+
+Entite concours:
+- identifiant,
+- titre,
+- description,
+- date limite,
+- nombre de postes,
+- actif/inactif,
+- metadata de suivi (si necessaire).
+
+Entite candidature (si incluse dans la recreation):
+- identifiant,
+- reference candidat,
+- reference concours,
+- statut dossier,
+- date de soumission.
+
+16) EXIGENCES QUALITE
+- Coherence totale des droits entre interface et regles metier.
+- Aucune action interdite ne doit etre visible/executable pour un role non autorise.
+- Informations dashboard basees sur donnees reelles lorsque disponible.
+- Valeurs fictives interdites pour les KPI de production.
+- Experience claire, dense, fiable et orientee service public.
+
+17) RESULTAT ATTENDU PAR L OUTIL IA EXTERNE
+L outil IA doit generer:
+- un portail de recrutement public institutionnel,
+- une authentification multi-profils,
+- des tableaux de gestion concours/admins,
+- des dashboards par role,
+- des formulaires compacts et realistes,
+- une ergonomie proche des sites ministeriels tunisiens,
+- des regles de droits strictes (Admin modifier seulement, RH gestion complete).
+
+Fin du document.
